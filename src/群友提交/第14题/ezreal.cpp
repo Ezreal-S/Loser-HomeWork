@@ -1,16 +1,19 @@
 #include <iostream>
 
-extern "C"
+namespace ss
 {
-    namespace ss
-    {
-        int a = 0;
-    }
+    int a = 0;
 }
 
-extern "C" int a;
+namespace ss
+{
+    extern int b;
+}
+
+int ss::b = a = 100;
+
 int main()
 {
-    a = 100;
+
     std::cout << ss::a << '\n';
 }
